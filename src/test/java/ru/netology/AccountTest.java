@@ -10,10 +10,11 @@ public class AccountTest {
     void testGetAccounts() {
         given()
                 .baseUri("http://localhost:9999")
+                .header("Content-Type", "application/json")
                 .when()
                 .get("/api/v1/accounts")
                 .then()
                 .statusCode(200)
-                .body("size()", greaterThan(0)); // Проверяем, что массив не пустой
+                .body("$", hasSize(greaterThan(0))); // Проверяем, что массив не пустой
     }
 }
