@@ -11,7 +11,7 @@ public class AccountTest {
         given()
                 .baseUri("http://localhost:9999")
                 .when()
-                .get("/api/v1/accounts")
+                .get("/api/v1/demo/accounts") // <--- ИЗМЕНИЛИ ПУТЬ ЗДЕСЬ
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath("accounts.schema.json"));
